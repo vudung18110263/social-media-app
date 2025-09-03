@@ -3,13 +3,13 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-// import { PostsFeed } from "@/components/posts/posts-feed"
-// import { CreatePost } from "@/components/posts/create-post"
+import { CreatePost } from "@/components/posts/create-post"
 import { MobileSidebar } from "@/components/layout/mobile-sidebar";
 import { Home, Users, Search, Bell } from "lucide-react";
 import { redirect, useRouter } from "next/navigation";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { useAuthStore } from "@/store/authStore";
+import { PostsFeed } from "@/components/posts/posts-feed";
 
 function Dashboard() {
   const { user, logout } = useAuthStore();
@@ -157,8 +157,8 @@ function Dashboard() {
           {/* Main Feed */}
           <div className="lg:col-span-3 space-y-4 sm:space-y-6">
             <MobileSidebar />
-            {/* <CreatePost />
-            <PostsFeed onPostClick={handlePostClick} /> */}
+            <CreatePost />
+            <PostsFeed onPostClick={handlePostClick} />
           </div>
         </div>
       </main>
@@ -179,12 +179,6 @@ export default function HomePage() {
       </div>
     );
   }
-
-  console.log("user", user);
-
-  // if (!user) {
-  //   redirect("/login")
-  // }
 
   return <Dashboard />;
 }

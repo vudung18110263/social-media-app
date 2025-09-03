@@ -5,6 +5,7 @@ import { QueryProvider } from "@/lib/query-client"
 import { Suspense } from "react"
 import "../styles/global.css"
 import { Toaster } from "@/components/ui/sonner"
+import { RequireLoginModal } from "@/components/layout/require-login-modal"
 
 export const metadata: Metadata = {
   title: "Social Community Platform",
@@ -24,6 +25,7 @@ export default function RootLayout({
           <QueryProvider>
               {children}
               <Toaster />
+              <RequireLoginModal />
           </QueryProvider>
         </Suspense>
       </body>
