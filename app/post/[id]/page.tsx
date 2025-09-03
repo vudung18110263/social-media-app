@@ -7,9 +7,7 @@ import { fetchUsers } from "api/user";
 import { fetchCommentsByPostId } from "api/comment";
 
 interface PostPageProps {
-  params: {
-    id: string;
-  };
+  params: Promise<{ id: string }>;
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
@@ -57,7 +55,8 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 }
 
 export default async function PostPage({ params }: PostPageProps) {
-  const postId = Number.parseInt(params.id);
+  const { id } = await params;
+  const postId = Number.parseInt(id);
 
   console.log("postId", postId);
 

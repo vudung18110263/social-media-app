@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { redirect, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -25,8 +25,12 @@ export function PostDetailsClient({ initialPost, initialComments, initialUsers }
   const [post] = useState(initialPost);
   const [comments, setComments] = useState(initialComments);
   const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(Math.floor(Math.random() * 50) + 1);
+  const [likeCount, setLikeCount] = useState(0);
   const [showFullText, setShowFullText] = useState(false);
+
+  useEffect(() => {
+    setLikeCount(Math.floor(Math.random() * 50) + 1);
+  }, []);
 
   const handleLike = () => {
     setLiked(!liked);

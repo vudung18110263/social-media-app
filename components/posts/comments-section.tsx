@@ -2,7 +2,7 @@
 
 import type React from "react";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { MessageCircle, Send, Heart, MoreHorizontal } from "lucide-react";
@@ -19,7 +19,12 @@ interface CommentsSectionProps {
 export function CommentsSection({ postId, comments, onCommentAdded }: CommentsSectionProps) {
   const [newComment, setNewComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [randomLikes, setRandomLikes] = useState<number | null>(null);
   const { user } = useAuthStore();
+
+  useEffect(() => {
+    setRandomLikes(Math.floor(Math.random() * 20) + 1);
+  }, []);
 
   const handleSubmitComment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,7 +103,7 @@ export function CommentsSection({ postId, comments, onCommentAdded }: CommentsSe
                         <div className="flex items-center bg-white rounded-full px-2 py-1 border border-gray-200 shadow-sm">
                           <span className="text-xs">👍</span>
                           <span className="text-xs">❤️</span>
-                          <span className="text-xs text-gray-600 ml-1">{Math.floor(Math.random() * 20) + 1}</span>
+                          <span className="text-xs text-gray-600 ml-1">{randomLikes}</span>
                         </div>
                       </div>
                     )}
