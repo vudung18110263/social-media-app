@@ -1,65 +1,60 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { toast } from "sonner"
-import { Eye, EyeOff } from "lucide-react"
-import Link from "next/link"
-import { useAuthStore } from "@/store/authStore"
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { toast } from "sonner";
+import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
+import { useAuthStore } from "@/store/authStore";
 
 interface SignupFormData {
-  name: string
-  email: string
-  password: string
-  confirmPassword: string
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
 }
 
 export function SignupForm() {
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const { signup, isLoading } = useAuthStore()
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const { signup, isLoading } = useAuthStore();
 
   const {
     register,
     handleSubmit,
     watch,
     formState: { errors },
-  } = useForm<SignupFormData>()
+  } = useForm<SignupFormData>();
 
-  const password = watch("password")
+  const password = watch("password");
 
   const onSubmit = async (data: SignupFormData) => {
-    const success = await signup(data.name, data.email, data.password)
+    const success = await signup(data.name, data.email, data.password);
     if (success) {
       toast.success("Account created!", {
         description: "Welcome to Beincom! You can now start exploring.",
-      })
+      });
     } else {
       toast.error("Signup failed", {
         description: "Something went wrong. Please try again.",
-      })
+      });
     }
-  }
+  };
 
   return (
     <Card className="w-full shadow-xl border-0">
       <CardHeader className="text-center pb-6">
         <CardTitle className="text-2xl font-bold text-gray-900">Join Beincom</CardTitle>
-        <CardDescription className="text-gray-600">
-          Create your account to get started with our community.
-        </CardDescription>
+        <CardDescription className="text-gray-600">Create your account to get started with our community.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Social Signup Buttons */}
         <div className="space-y-3">
-          <Button
-            variant="outline"
-            className="w-full h-12 text-gray-700 border-gray-300 hover:bg-gray-50 bg-transparent"
-          >
+          <Button variant="outline" className="w-full h-12 text-gray-700 border-gray-300 hover:bg-gray-50 bg-transparent">
             <svg className="w-5 h-5 mr-3" viewBox="0 0 24 24">
               <path
                 fill="currentColor"
@@ -205,11 +200,7 @@ export function SignupForm() {
             {errors.confirmPassword && <p className="text-sm text-red-600">{errors.confirmPassword.message}</p>}
           </div>
 
-          <Button
-            type="submit"
-            className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-medium"
-            disabled={isLoading}
-          >
+          <Button type="submit" className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-medium" disabled={isLoading}>
             {isLoading ? "Creating account..." : "Sign Up"}
           </Button>
         </form>
@@ -224,5 +215,5 @@ export function SignupForm() {
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }

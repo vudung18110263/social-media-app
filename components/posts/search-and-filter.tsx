@@ -34,7 +34,6 @@ export function SearchAndFilter({
     <Card className="w-full">
       <CardContent className="p-4">
         <div className="space-y-4">
-          {/* Search Bar */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -45,7 +44,6 @@ export function SearchAndFilter({
             />
           </div>
 
-          {/* Filter Toggle */}
           <div className="flex items-center justify-between">
             <Button variant="ghost" size="sm" onClick={() => setIsExpanded(!isExpanded)} className="gap-2">
               <Filter className="h-4 w-4" />
@@ -68,7 +66,6 @@ export function SearchAndFilter({
             )}
           </div>
 
-          {/* Expanded Filters */}
           {isExpanded && (
             <div className="space-y-3 pt-2 border-t">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -92,7 +89,6 @@ export function SearchAndFilter({
             </div>
           )}
 
-          {/* Results Count */}
           {resultsCount !== undefined && (
             <div className="text-sm text-muted-foreground">
               {searchQuery ? (

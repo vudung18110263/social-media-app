@@ -21,7 +21,6 @@ function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gray-100">
-      {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
         <div className="container mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
           <div className="flex items-center gap-3 sm:gap-6">
@@ -76,7 +75,6 @@ function Dashboard() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="container mx-auto px-4 py-4 sm:py-6">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6">
           <div className="hidden lg:block lg:col-span-1 space-y-4">
@@ -154,7 +152,6 @@ function Dashboard() {
             </Card>
           </div>
 
-          {/* Main Feed */}
           <div className="lg:col-span-3 space-y-4 sm:space-y-6">
             <MobileSidebar />
             <CreatePost />
@@ -167,7 +164,7 @@ function Dashboard() {
 }
 
 export default function HomePage() {
-  const { user, isLoading } = useAuthStore();
+  const { isLoading } = useAuthStore();
 
   if (isLoading) {
     return (

@@ -1,45 +1,45 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { toast } from "sonner"
-import { Eye, EyeOff } from "lucide-react"
-import Link from "next/link"
-import { useAuthStore } from "@/store/authStore"
-import { redirect } from "next/navigation"
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { toast } from "sonner";
+import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
+import { useAuthStore } from "@/store/authStore";
+import { redirect } from "next/navigation";
 
 interface LoginFormData {
-  email: string
-  password: string
+  email: string;
+  password: string;
 }
 
 export function LoginForm() {
-  const [showPassword, setShowPassword] = useState(false)
-  const { login, isLoading } = useAuthStore()
+  const [showPassword, setShowPassword] = useState(false);
+  const { login, isLoading } = useAuthStore();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<LoginFormData>()
+  } = useForm<LoginFormData>();
 
   const onSubmit = async (data: LoginFormData) => {
-    const success = await login(data.email, data.password)
+    const success = await login(data.email, data.password);
     if (success) {
       toast.success("Welcome back!", {
         description: "You have successfully logged in.",
-      })
-      redirect('/')
+      });
+      redirect("/");
     } else {
       toast.error("Login failed", {
         description: "Invalid email or password.",
-      })
+      });
     }
-  }
+  };
 
   return (
     <Card className="w-full shadow-xl border-0">
@@ -48,12 +48,8 @@ export function LoginForm() {
         <CardDescription className="text-gray-600">Enter your credentials to access your account.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Social Login Buttons */}
         <div className="space-y-3">
-          <Button
-            variant="outline"
-            className="w-full h-12 text-gray-700 border-gray-300 hover:bg-gray-50 bg-transparent"
-          >
+          <Button variant="outline" className="w-full h-12 text-gray-700 border-gray-300 hover:bg-gray-50 bg-transparent">
             <svg className="w-5 h-5 mr-3" viewBox="0 0 24 24">
               <path
                 fill="currentColor"
@@ -138,6 +134,7 @@ export function LoginForm() {
                 })}
               />
               <button
+                id="toggle-password"
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
@@ -148,11 +145,7 @@ export function LoginForm() {
             {errors.password && <p className="text-sm text-red-600">{errors.password.message}</p>}
           </div>
 
-          <Button
-            type="submit"
-            className="w-full h-12 bg-primary hover:bg-purple-700 text-white font-medium"
-            disabled={isLoading}
-          >
+          <Button type="submit" className="w-full h-12 bg-primary hover:bg-purple-700 text-white font-medium" disabled={isLoading}>
             {isLoading ? "Logging in..." : "Log In"}
           </Button>
         </form>
@@ -173,5 +166,5 @@ export function LoginForm() {
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }
