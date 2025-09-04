@@ -1,43 +1,102 @@
-# Next.js + Jest
+# 📘 Web Development Test – Next.js App
 
-This example shows how to configure Jest to work with Next.js.
+This is a feature-rich web application built using **Next.js**, **React.js**, and **Zustand**, interacting with the [JSONPlaceholder API](https://jsonplaceholder.typicode.com/). The project fulfills all specified requirements, including:
 
-This includes Next.js' built-in support for Global CSS, CSS Modules and TypeScript. This example also shows how to use Jest with the App Router and React Server Components.
+✅ Authentication  
+✅ Commenting system  
+✅ Search & Filter  
+✅ Pagination  
+✅ Responsive design  
+✅ Unit testing (with Jest)
 
-> **Note:** Since tests can be co-located alongside other files inside the App Router, we have placed those tests in `app/` to demonstrate this behavior (which is different than `pages/`). You can still place all tests in `__tests__` if you prefer.
+---
 
-## Deploy your own
+### ✅ Authentication
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-jest&project-name=with-jest&repository-name=with-jest)
+- Sign-up, login, and logout functionality
+- Authenticated routes: Only logged-in users can view post details
 
-## How to Use
+### ✅ Commenting System
 
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init), [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/), or [pnpm](https://pnpm.io) to bootstrap the example:
+- Authenticated users can leave comments on a post
+- Display comment for each post
+
+### ✅ Search & Filter
+
+- Search posts by title, body content
+- Filter posts by:
+  - ID ascending/descending
+  - A → Z (alphabetical)
+
+### ✅ Pagination
+
+- Paginated list of posts on homepage
+- Dynamic page size supported
+
+### ✅ Responsive Design
+
+- Fully responsive layout
+- Works well on mobile, tablet, and desktop
+
+### ✅ Unit Testing
+
+- Written with **Jest** and **@testing-library/react**
+- Tested critical components and functions
+
+---
+
+## 🚀 Technologies Used
+
+- **Next.js** – App Router
+- **React.js** – UI library
+- **Zustand** – State management (with persistence)
+- **Tailwind CSS** – Styling
+- **Radix UI** – Accessible UI components
+- **React Hook Form** – Form management
+- **React Query** – Optional API caching and fetching
+- **Jest & Testing Library** – Testing
+
+---
+
+## 📦 Getting Started
+
+### 📁 Clone the Repository
 
 ```bash
-npx create-next-app --example with-jest with-jest-app
+git clone https://github.com/your-username/your-repo-name.git
+cd your-repo-name
 ```
+
+---
+
+### 📦 Install Dependencies
 
 ```bash
-yarn create next-app --example with-jest with-jest-app
+npm install
+# or
+yarn install
 ```
+
+### 🧪 Run the Application
 
 ```bash
-pnpm create next-app --example with-jest with-jest-app
+npm run dev
 ```
+- Visit: http://localhost:3000
 
-## Running Tests
+---
+
+### 🧱 Build for Production
 
 ```bash
-npm test
+npm run build
+npm start
 ```
+
+### 🧪 Running Tests
+
+ - This project uses Jest and @testing-library/react for unit testing.
 
 ```bash
-yarn test
+npm run test
 ```
-
-```bash
-pnpm test
-```
-
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
